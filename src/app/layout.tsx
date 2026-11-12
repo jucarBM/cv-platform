@@ -1,23 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Juan Carlos Barbaran — Senior Applied Scientist | ML Engineer",
-  description:
-    "Professional resume of Juan Carlos Barbaran Meza. Senior Applied Scientist and ML Engineer with 6+ years of experience in AI Agents, Computer Vision, and Causal Inference.",
+  title: "CV Studio — Tu espacio profesional",
+  description: "Crea, edita y exporta tus CV bilingües. Tu biblioteca profesional, guardada en tu navegador.",
 };
 
 export default function RootLayout({
@@ -26,9 +14,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="es">
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased bg-white text-slate-900`}
+        className="font-sans antialiased bg-white text-slate-900"
       >
         {children}
       </body>

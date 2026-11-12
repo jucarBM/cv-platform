@@ -1,0 +1,49 @@
+{
+  "basics": {
+    "name": "Alex Ejemplo",
+    "label": { "es": "Analista de datos", "en": "Data analyst" },
+    "email": "alex@example.com",
+    "phone": "",
+    "url": "https://example.com",
+    "location": "",
+    "summary": {
+      "es": "Ejemplo ficticio para aprender a completar el formato. Sustituye el contenido por información propia.",
+      "en": "Fictional example to demonstrate the format. Replace the content with your own information."
+    },
+    "profiles": [
+      { "network": "Portfolio", "url": "https://example.com/portfolio", "username": "alex" }
+    ]
+  },
+  "skills": {
+    "languages": ["Python", "SQL"],
+    "frameworks": [],
+    "cloud": [],
+    "concepts": []
+  },
+  "spokenLanguages": [ { "language": "Español / Spanish", "fluency": "Nativo / Native" } ],
+  "certifications": [],
+  "honors": [],
+  "experience": [
+    {
+      "company": "Organización ficticia",
+      "position": { "es": "Analista de datos", "en": "Data analyst" },
+      "startDate": "2024",
+      "endDate": "2026",
+      "location": "",
+      "highlights": {
+        "es": ["Ejemplo ficticio: elaboré **reportes** para revisar la calidad de los datos."],
+        "en": ["Fictional example: prepared **reports** to review data quality."]
+      },
+      "badges": ["Corporate"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Institución ficticia",
+      "area": { "es": "Estadística", "en": "Statistics" },
+      "studyType": "Grado / Degree",
+      "date": "2020-2024"
+    }
+  ],
+  "publications": []
+}

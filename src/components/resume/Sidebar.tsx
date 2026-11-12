@@ -8,6 +8,8 @@ const ICON_SIZE = 16;
 interface SidebarProps {
     readonly data: ResumeData;
     readonly lang: Language;
+    readonly selectedId: string;
+    readonly hideDownload?: boolean;
 }
 
 /** Reusable section title */
@@ -38,50 +40,50 @@ function SkillCategory({ label, skills }: { readonly label: string; readonly ski
         <div className="mb-4 last:mb-0">
             <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">{label}</p>
             <div className="flex flex-wrap gap-1.5">
-                {skills.map((skill) => (
-                    <Badge key={skill}>{skill}</Badge>
+                {skills.map((skill, index) => (
+                    <Badge key={`${skill}-${index}`}>{skill}</Badge>
                 ))}
             </div>
         </div>
     );
 }
 
-export function Sidebar({ data, lang }: SidebarProps) {
+export function Sidebar({ data, lang, selectedId, hideDownload }: SidebarProps) {
     const sectionClass = "border-b border-slate-100 pb-8 mb-8 last:border-0 last:mb-0 last:pb-0";
 
     return (
         <aside className="flex flex-col">
             {/* ─── Skills ──────────────────────────────────────── */}
-            <section className={sectionClass}>
-                <SectionTitle icon={BookOpen} label="Technical Skills" />
+            {Object.values(data.skills).some((items) => items.length > 0) && <section className={sectionClass}>
+                <SectionTitle icon={BookOpen} label={lang === "es" ? "Habilidades técnicas" : "Technical Skills"} />
                 <div className="flex flex-col gap-1">
-                    <SkillCategory label="Languages" skills={data.skills.languages} />
-                    <SkillCategory label="Frameworks" skills={data.skills.frameworks} />
-                    <SkillCategory label="Cloud & Infrastructure" skills={data.skills.cloud} />
-                    <SkillCategory label="Concepts & Specialties" skills={data.skills.concepts} />
+                    <SkillCategory label={lang === "es" ? "Lenguajes" : "Languages"} skills={data.skills.languages} />
+                    <SkillCategory label={lang === "es" ? "Frameworks" : "Frameworks"} skills={data.skills.frameworks} />
+                    <SkillCategory label={lang === "es" ? "Cloud e infraestructura" : "Cloud & Infrastructure"} skills={data.skills.cloud} />
+                    <SkillCategory label={lang === "es" ? "Conceptos y especialidades" : "Concepts & Specialties"} skills={data.skills.concepts} />
                 </div>
-            </section>
+            </section>}
 
             {/* ─── Spoken Languages ────────────────────────────── */}
-            <section className={sectionClass}>
-                <SectionTitle icon={Globe} label="Languages" />
+            {data.spokenLanguages.length > 0 && <section className={sectionClass}>
+                <SectionTitle icon={Globe} label={lang === "es" ? "Idiomas" : "Languages"} />
                 <ul className="space-y-2">
-                    {data.spokenLanguages.map((entry) => (
-                        <li key={entry.language} className="flex justify-between items-baseline text-sm">
+                    {data.spokenLanguages.map((entry, index) => (
+                        <li key={`${entry.language}-${index}`} className="flex flex-wrap gap-x-3 gap-y-1 justify-between items-baseline text-sm">
                             <span className="text-slate-900 font-medium">{entry.language}</span>
                             <span className="font-mono text-[10px] text-slate-500 text-right">{entry.fluency}</span>
                         </li>
                     ))}
                 </ul>
-            </section>
+            </section>}
 
             {/* ─── Certifications ──────────────────────────────── */}
             {data.certifications.length > 0 && (
                 <section className={sectionClass}>
-                    <SectionTitle icon={Award} label="Certifications" />
+                    <SectionTitle icon={Award} label={lang === "es" ? "Certificaciones" : "Certifications"} />
                     <ul className="space-y-4">
-                        {data.certifications.map((cert) => (
-                            <li key={cert.name}>
+                        {data.certifications.map((cert, index) => (
+                            <li key={`${cert.name}-${index}`}>
                                 <div className="text-[13px] font-semibold text-slate-900 leading-snug mb-0.5">
                                     {cert.name}
                                 </div>
@@ -104,10 +106,10 @@ export function Sidebar({ data, lang }: SidebarProps) {
             {/* ─── Honors & Awards ─────────────────────────────── */}
             {data.honors.length > 0 && (
                 <section className={sectionClass}>
-                    <SectionTitle icon={Award} label="Honors & Awards" />
+                    <SectionTitle icon={Award} label={lang === "es" ? "Reconocimientos" : "Honors & Awards"} />
                     <ul className="space-y-3">
-                        {data.honors.map((honor) => (
-                            <li key={honor.title}>
+                        {data.honors.map((honor, index) => (
+                            <li key={`${honor.title}-${index}`}>
                                 <div className="text-[13px] text-slate-800 leading-snug mb-0.5">
                                     {honor.title}
                                 </div>
@@ -123,11 +125,11 @@ export function Sidebar({ data, lang }: SidebarProps) {
             )}
 
             {/* ─── Education ───────────────────────────────────── */}
-            <section className={sectionClass}>
-                <SectionTitle icon={GraduationCap} label="Education" />
+            {data.education.length > 0 && <section className={sectionClass}>
+                <SectionTitle icon={GraduationCap} label={lang === "es" ? "Educación" : "Education"} />
                 <div className="flex flex-col gap-4">
-                    {data.education.map((edu) => (
-                        <div key={`${edu.institution}-${edu.date}`}>
+                    {data.education.map((edu, index) => (
+                        <div key={`${edu.institution}-${edu.date}-${index}`}>
                             <p className="text-[13px] font-bold text-slate-900 leading-tight">
                                 {localized(edu.area, lang)}
                             </p>
@@ -136,12 +138,12 @@ export function Sidebar({ data, lang }: SidebarProps) {
                         </div>
                     ))}
                 </div>
-            </section>
+            </section>}
 
             {/* ─── Download ────────────────────────────────────── */}
-            <section className="mt-4">
-                <PDFDownloadButton data={data} lang={lang} />
-            </section>
+            {!hideDownload && <section className="mt-4">
+                <PDFDownloadButton data={data} lang={lang} templateId={selectedId} />
+            </section>}
         </aside>
     );
 }

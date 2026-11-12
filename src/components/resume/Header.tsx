@@ -1,7 +1,9 @@
-import { Mail, Phone, MapPin, Linkedin } from "lucide-react";
+import { Mail, Phone, MapPin, Link2 } from "lucide-react";
 import type { Language, ResumeData } from "@/types/resume";
+import type { ResumeTemplate } from "@/data/resumes";
 import { localized } from "@/lib/utils";
 import { LanguageToggle } from "./LanguageToggle";
+import { TemplateSelector } from "./TemplateSelector";
 
 const ICON_SIZE = 16;
 
@@ -9,12 +11,15 @@ interface HeaderProps {
     readonly basics: ResumeData["basics"];
     readonly lang: Language;
     readonly onToggle: (lang: Language) => void;
+    readonly templates: readonly ResumeTemplate[];
+    readonly selectedId: string;
+    readonly onTemplateChange: (id: string) => void;
 }
 
-export function Header({ basics, lang, onToggle }: HeaderProps) {
+export function Header({ basics, lang, onToggle, templates, selectedId, onTemplateChange }: HeaderProps) {
     return (
         <header className="col-span-full mb-2">
-            {/* Top row: Name + Toggle */}
+            {/* Top row: Name + controls */}
             <div className="flex items-start justify-between">
                 <div>
                     <h1 className="text-[32px] font-bold tracking-tight text-slate-900 leading-tight">
@@ -24,7 +29,14 @@ export function Header({ basics, lang, onToggle }: HeaderProps) {
                         {localized(basics.label, lang)}
                     </p>
                 </div>
-                <LanguageToggle lang={lang} onToggle={onToggle} />
+                <div className="flex items-center gap-3">
+                    <TemplateSelector
+                        templates={templates}
+                        selectedId={selectedId}
+                        onChange={onTemplateChange}
+                    />
+                    <LanguageToggle lang={lang} onToggle={onToggle} />
+                </div>
             </div>
 
             {/* Contact meta row */}
@@ -46,7 +58,7 @@ export function Header({ basics, lang, onToggle }: HeaderProps) {
                     rel="noopener noreferrer"
                     className="flex items-center gap-1.5 hover:text-blue-600 transition-colors"
                 >
-                    <Linkedin size={ICON_SIZE} />
+                    <Link2 size={ICON_SIZE} />
                     {basics.url.replace("https://", "")}
                 </a>
                 <span className="flex items-center gap-1.5">

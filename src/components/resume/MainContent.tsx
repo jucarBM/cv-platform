@@ -53,8 +53,8 @@ function ExperienceItem({ entry, lang }: { readonly entry: ExperienceEntry; read
             <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-3">
                     <h3 className="text-lg font-bold text-slate-900 tracking-tight">{entry.company}</h3>
-                    {entry.badges?.map((badge) => (
-                        <TypeBadge key={badge} label={badge} />
+                    {entry.badges?.map((badge, index) => (
+                        <TypeBadge key={`${badge}-${index}`} label={badge} />
                     ))}
                 </div>
                 <span className="font-mono text-[10px] text-slate-400 whitespace-nowrap">
@@ -65,8 +65,10 @@ function ExperienceItem({ entry, lang }: { readonly entry: ExperienceEntry; read
             {/* Role */}
             <p className="text-[14px] text-blue-700 font-medium mb-3 flex items-baseline gap-2">
                 {localized(entry.position, lang)}
-                <span className="text-slate-300">•</span>
-                <span className="text-slate-500 font-normal text-xs">{entry.location}</span>
+                {entry.location.trim() && <>
+                    <span className="text-slate-300">•</span>
+                    <span className="text-slate-500 font-normal text-xs">{entry.location}</span>
+                </>}
             </p>
 
             {/* Highlights */}
@@ -89,37 +91,37 @@ interface MainContentProps {
 
 export function MainContent({ data, lang }: MainContentProps) {
     return (
-        <main className="flex flex-col">
+        <div className="flex flex-col">
             {/* ─── Summary ─────────────────────────────────────── */}
-            <section className="mb-12">
-                <SectionTitle icon={FileText} label="Summary" />
+            {localized(data.basics.summary, lang).trim() && <section className="mb-12">
+                <SectionTitle icon={FileText} label={lang === "es" ? "Resumen" : "Summary"} />
                 <p className="text-[15px] leading-relaxed text-slate-600">
                     {localized(data.basics.summary, lang)}
                 </p>
-            </section>
+            </section>}
 
             {/* ─── Experience ──────────────────────────────────── */}
-            <section className="mb-12">
-                <SectionTitle icon={Briefcase} label="Experience" />
+            {data.experience.length > 0 && <section className="mb-12">
+                <SectionTitle icon={Briefcase} label={lang === "es" ? "Experiencia" : "Experience"} />
                 <div className="flex flex-col gap-10">
-                    {data.experience.map((entry) => (
+                    {data.experience.map((entry, index) => (
                         <ExperienceItem
-                            key={`${entry.company}-${entry.startDate}`}
+                            key={`${entry.company}-${entry.startDate}-${index}`}
                             entry={entry}
                             lang={lang}
                         />
                     ))}
                 </div>
-            </section>
+            </section>}
 
             {/* ─── Publications ────────────────────────────────── */}
-            <section>
-                <SectionTitle icon={FileText} label="Publications" />
+            {data.publications.length > 0 && <section>
+                <SectionTitle icon={FileText} label={lang === "es" ? "Publicaciones" : "Publications"} />
                 <div className="flex flex-col gap-4">
-                    {data.publications.map((pub) => (
-                        <div key={pub.title} className="flex items-start justify-between">
+                    {data.publications.map((pub, index) => (
+                        <div key={`${pub.title}-${index}`} className="flex items-start justify-between">
                             <p className="text-[14px] font-medium text-slate-900 group-hover:text-blue-700 transition-colors">
-                                {pub.title}
+                                {pub.title}<span className="block text-xs font-normal text-slate-500 mt-1">{pub.publisher}</span>
                             </p>
                             <span className="font-mono text-[10px] text-slate-400 ml-4 whitespace-nowrap pt-1">
                                 {pub.date}
@@ -127,7 +129,7 @@ export function MainContent({ data, lang }: MainContentProps) {
                         </div>
                     ))}
                 </div>
-            </section>
-        </main>
+            </section>}
+        </div>
     );
 }
